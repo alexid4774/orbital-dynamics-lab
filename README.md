@@ -1,42 +1,114 @@
 # Orbital Dynamics Lab
 
-A Python project for orbital mechanics calculations and interactive 3D visualization.
-The project provides conversions between Cartesian state vectors and Keplerian
-orbital elements, along with visualization of elliptical orbits around Earth.
-The architecture is designed to support future numerical orbit propagation, force models, and orbital maneuvers.
+A Python project for orbital mechanics calculations and interactive
+3D visualization of Earth satellite orbits.
 
-## Technology Stack
+The project provides conversions between Cartesian state vectors and
+Keplerian orbital elements, along with interactive visualization
+of elliptical orbits.
 
-- Python 3.11–3.12
-- NumPy
-- PyOrb
-- SciPy (for future numerical propagation)
-- PySide6
-- PyVista
-- PyVistaQt
-- uv for dependency management
+## Requirements
+
+- Python 3.11 or 3.12
+- [uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ## Installation
 
 Clone the repository:
-    git clone https://github.com/alexid4774/Theoretical-mechanics.git
-    cd Theoretical-mechanics
-Install dependencies:
-    uv sync
-The project uses pyproject.toml and uv.lock for dependency management.
+
+```bash
+git clone https://github.com/alexid4774/orbital-dynamics-lab.git
+cd orbital-dynamics-lab
+```
+
+Install the project and its dependencies:
+
+```bash
+uv sync
+```
+
+The project uses `pyproject.toml` and `uv.lock` for
+dependency management.
+
+The `quality` dependency group is installed by default.
 
 ## Running the Applications
 
 ### Orbital Element Converter
 
-    uv run orbit-converter
+```bash
+uv run orbit-converter
+```
 
-All calculations in the computational core use SI units.
+Convert between Cartesian states and Keplerian orbital elements.
+
+The computational core uses SI units:
+
+- Position: metres (m)
+- Velocity: metres per second (m/s)
+- Gravitational parameter: m^3/s^2
+- Angles: radians
+
+Keplerian elements are ordered as:
+
+`[a, e, i, omega, RAAN, nu]`
+
+The graphical interface displays distances in kilometres
+and angles in degrees.
 
 ### Orbit Visualizer
 
-    uv run orbit-visualizer
+```bash
+uv run orbit-visualizer
+```
 
-Supported eccentricity range:
+The visualization interface supports eccentricities
+from 0 to 0.99.
 
-    0 <= e <= 0.99
+## Managing Dependencies
+
+Add a runtime dependency:
+
+```bash
+uv add numpy
+```
+
+Add a code-quality tool:
+
+```bash
+uv add --group quality ruff
+```
+
+Update the environment:
+
+```bash
+uv sync
+```
+
+## Code Quality
+
+The project uses Ruff for code quality and formatting checks.
+
+Check code:
+
+```bash
+uv run ruff check .
+```
+
+Apply automatic fixes:
+
+```bash
+uv run ruff check --fix .
+```
+
+Format code:
+
+```bash
+uv run ruff format .
+```
+
+Check formatting:
+
+```bash
+uv run ruff format --check .
+```
